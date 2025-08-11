@@ -24,4 +24,10 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // CGLIB가 JDK 17+ 모듈 접근 제한으로 실패하지 않도록 필요한 opens 추가
+    jvmArgs(
+        "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+        "--add-opens", "java.base/java.lang.invoke=ALL-UNNAMED",
+        "--add-opens", "java.base/java.lang.reflect=ALL-UNNAMED"
+    )
 }
